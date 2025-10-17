@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💻 Laptop Price Predictor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .main-header {
+            font-size: 3rem;
+            color: #1f77b4;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: bold;
+        }
+        .prediction-box {
+            background-color: #f0f2f6;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid #1f77b4;
+            margin-top: 2rem;
+        }
+        .feature-section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .npr-price {
+            font-size: 2.5rem;
+            color: #28a745;
+            font-weight: bold;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        .sidebar {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            height: fit-content;
+        }
+        .form-section {
+            margin-bottom: 2rem;
+        }
+        .btn-predict {
+            background: linear-gradient(45deg, #1f77b4, #28a745);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .metric-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="main-header">
+                    <i class="fas fa-laptop"></i> Laptop Price Predictor
+                </h1>
+                <h3 class="text-center text-muted">
+                    Predict the price of your dream laptop based on its specifications
+                </h3>
+                <p class="text-center">Fill in the details below and get an instant price prediction!</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Main Form -->
+            <div class="col-lg-8">
+                <form id="laptopForm">
+                    <div class="row">
+                        <!-- Basic Specifications -->
+                        <div class="col-md-6">
+                            <div class="feature-section">
+                                <h4><i class="fas fa-chart-bar"></i> Basic Specifications</h4>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Brand</label>
+                                    <select class="form-select" id="Company" required>
+                                        <option value="">Select Brand</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Laptop Type</label>
+                                    <select class="form-select" id="TypeName" required>
+                                        <option value="">Select Type</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">RAM (GB): <span id="ramValue">8</span> GB</label>
+                                    <input type="range" class="form-range" id="Ram" min="2" max="64" value="8" step="2">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Weight (kg): <span id="weightValue">2.0</span> kg</label>
+                                    <input type="range" class="form-range" id="Weight" min="0.5" max="5.0" value="2.0" step="0.1">
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-6">
+                                        <label class="form-label">Touchscreen</label>
+                                        <div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="Touchscreen" id="touchNo" value="0" checked>
+                                                <label class="form-check-label" for="touchNo">No</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="Touchscreen" id="touchYes" value="1">
+                                                <label class="form-check-label" for="touchYes">Yes</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label">IPS Panel</label>
+                                        <div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="IPS_Panel" id="ipsNo" value="0" checked>
+                                                <label class="form-check-label" for="ipsNo">No</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="IPS_Panel" id="ipsYes" value="1">
+                                                <label class="form-check-label" for="ipsYes">Yes</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Display & Performance -->
+                        <div class="col-md-6">
+                            <div class="feature-section">
+                                <h4><i class="fas fa-desktop"></i> Display & Performance</h4>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Pixels Per Inch (PPI): <span id="ppiValue">150</span></label>
+                                    <input type="range" class="form-range" id="ppi" min="100" max="400" value="150" step="10">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">CPU Type</label>
+                                    <select class="form-select" id="Cpu_Type" required>
+                                        <option value="">Select CPU Type</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">CPU Brand Group</label>
+                                    <select class="form-select" id="Cpu_Brand_Group" required>
+                                        <option value="">Select CPU Brand</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">CPU Speed (GHz): <span id="cpuSpeedValue">2.5</span> GHz</label>
+                                    <input type="range" class="form-range" id="Cpu_Speed_GHz" min="1.0" max="4.5" value="2.5" step="0.1">
+                                </div>
+                            </div>
+
+                            <!-- Storage & Graphics -->
+                            <div class="feature-section">
+                                <h4><i class="fas fa-hdd"></i> Storage & Graphics</h4>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-6">
+                                        <label class="form-label">SSD (GB)</label>
+                                        <select class="form-select" id="SSD_GB" required>
+                                            <option value="">Select SSD</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label">HDD (GB)</label>
+                                        <select class="form-select" id="HDD_GB" required>
+                                            <option value="">Select HDD</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">GPU Brand</label>
+                                    <select class="form-select" id="Gpu_Brand" required>
+                                        <option value="">Select GPU Brand</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">GPU Type</label>
+                                    <select class="form-select" id="Gpu_Type" required>
+                                        <option value="">Select GPU Type</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Dedicated GPU</label>
+                                    <div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="Is_Dedicated" id="gpuNo" value="0" checked>
+                                            <label class="form-check-label" for="gpuNo">No</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="Is_Dedicated" id="gpuYes" value="1">
+                                            <label class="form-check-label" for="gpuYes">Yes</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Operating System</label>
+                                    <select class="form-select" id="os" required>
+                                        <option value="">Select OS</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="row mt-4">
+                        <div class="col-12 text-center">
+                            <button type="submit" class="btn btn-predict btn-lg text-white">
+                                <i class="fas fa-rocket"></i> Predict Price
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Loading Spinner -->
+                <div id="loading" class="loading">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Predicting price...</p>
+                </div>
+
+                <!-- Prediction Results -->
+                <div id="predictionResult" class="prediction-box" style="display: none;">
+                    <div id="priceDisplay" class="npr-price"></div>
+                    <div id="euroInfo" class="alert alert-info"></div>
+                    
+                    <hr>
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <div class="metric-card">
+                                <h6>RAM</h6>
+                                <h4 id="specRam"></h4>
+                            </div>
+                            <div class="metric-card">
+                                <h6>SSD</h6>
+                                <h4 id="specSSD"></h4>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="metric-card">
+                                <h6>CPU</h6>
+                                <h4 id="specCPU"></h4>
+                            </div>
+                            <div class="metric-card">
+                                <h6>GPU</h6>
+                                <h4 id="specGPU"></h4>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="metric-card">
+                                <h6>Weight</h6>
+                                <h4 id="specWeight"></h4>
+                            </div>
+                            <div class="metric-card">
+                                <h6>Display</h6>
+                                <h4 id="specPPI"></h4>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Price Range Analysis -->
+                    <div id="priceRange" class="mt-4"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="sidebar">
+                    <h4><i class="fas fa-info-circle"></i> About</h4>
+                    <p>This machine learning model predicts laptop prices based on various specifications including:</p>
+                    <ul>
+                        <li><strong>Brand and Type</strong></li>
+                        <li><strong>RAM and Storage</strong></li>
+                        <li><strong>CPU and GPU specifications</strong></li>
+                        <li><strong>Display features</strong></li>
+                        <li><strong>Weight and build</strong></li>
+                    </ul>
+                    
+                    <p><strong>💰 Currency Conversion</strong><br>
+                    - Prices converted from Euros to Nepalese Rupees<br>
+                    - Conversion rate: 1 Euro = रु 163.84</p>
+
+                    <hr>
+
+                    <h4><i class="fas fa-chart-line"></i> Model Performance</h4>
+                    <div class="metric-card">
+                        <h6>R² Score</h6>
+                        <h4>0.87</h4>
+                    </div>
+                    <div class="metric-card">
+                        <h6>Mean Absolute Error</h6>
+                        <h4>रु 23,347</h4>
+                    </div>
+
+                    <hr>
+
+                    <h4><i class="fas fa-lightbulb"></i> Tips</h4>
+                    <ul>
+                        <li>Higher RAM and SSD generally increase price</li>
+                        <li>Gaming laptops and Ultrabooks tend to be more expensive</li>
+                        <li>Dedicated GPUs significantly impact price</li>
+                        <li>Touchscreen and IPS panels add to the cost</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="row mt-5">
+            <div class="col-12 text-center text-muted">
+                <hr>
+                <p>Laptop Price Predictor • Built with FastAPI • Model: Random Forest Regressor • Prices in Nepalese Rupees (रु)</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE = 'http://127.0.0.1:8000';
+
+        // Initialize form with options
+        async function initializeForm() {
+            try {
+                const response = await fetch(`${API_BASE}/specs/options`);
+                const options = await response.json();
+                
+                populateSelect('Company', options.companies);
+                populateSelect('TypeName', options.types);
+                populateSelect('Cpu_Type', options.cpu_types);
+                populateSelect('Cpu_Brand_Group', options.cpu_brands);
+                populateSelect('Gpu_Brand', options.gpu_brands);
+                populateSelect('Gpu_Type', options.gpu_types);
+                populateSelect('os', options.os_options);
+                populateSelect('SSD_GB', options.ssd_options, true);
+                populateSelect('HDD_GB', options.hdd_options, true);
+                
+            } catch (error) {
+                console.error('Error loading options:', error);
+                alert('Error loading form options. Please check if the API server is running.');
+            }
+        }
+
+        function populateSelect(elementId, options, includeLabels = false) {
+            const select = document.getElementById(elementId);
+            select.innerHTML = '<option value="">Select ' + elementId.replace(/_/g, ' ') + '</option>';
+            
+            options.forEach(option => {
+                const opt = document.createElement('option');
+                opt.value = option;
+                if (includeLabels && option === 0) {
+                    opt.textContent = 'None';
+                } else {
+                    opt.textContent = option;
+                }
+                select.appendChild(opt);
+            });
+        }
+
+        // Update range value displays
+        document.getElementById('Ram').addEventListener('input', function() {
+            document.getElementById('ramValue').textContent = this.value;
+        });
+
+        document.getElementById('Weight').addEventListener('input', function() {
+            document.getElementById('weightValue').textContent = this.value;
+        });
+
+        document.getElementById('ppi').addEventListener('input', function() {
+            document.getElementById('ppiValue').textContent = this.value;
+        });
+
+        document.getElementById('Cpu_Speed_GHz').addEventListener('input', function() {
+            document.getElementById('cpuSpeedValue').textContent = this.value;
+        });
+
+        // Form submission
+        document.getElementById('laptopForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const specs = {
+                Company: document.getElementById('Company').value,
+                TypeName: document.getElementById('TypeName').value,
+                Ram: parseInt(document.getElementById('Ram').value),
+                Weight: parseFloat(document.getElementById('Weight').value),
+                Touchscreen: parseInt(document.querySelector('input[name="Touchscreen"]:checked').value),
+                IPS_Panel: parseInt(document.querySelector('input[name="IPS_Panel"]:checked').value),
+                ppi: parseInt(document.getElementById('ppi').value),
+                Cpu_Type: document.getElementById('Cpu_Type').value,
+                Cpu_Brand_Group: document.getElementById('Cpu_Brand_Group').value,
+                Cpu_Speed_GHz: parseFloat(document.getElementById('Cpu_Speed_GHz').value),
+                HDD_GB: parseInt(document.getElementById('HDD_GB').value),
+                SSD_GB: parseInt(document.getElementById('SSD_GB').value),
+                Gpu_Brand: document.getElementById('Gpu_Brand').value,
+                Gpu_Type: document.getElementById('Gpu_Type').value,
+                Is_Dedicated: parseInt(document.querySelector('input[name="Is_Dedicated"]:checked').value),
+                os: document.getElementById('os').value
+            };
+
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('predictionResult').style.display = 'none';
+
+            try {
+                const response = await fetch(`${API_BASE}/predict`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(specs)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                displayPrediction(result, specs);
+                
+            } catch (error) {
+                console.error('Prediction error:', error);
+                alert('Error making prediction. Please check if all fields are filled and API server is running.');
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        });
+
+        function displayPrediction(result, specs) {
+            // Display main price
+            document.getElementById('priceDisplay').textContent = 
+                `🇳🇵 Predicted Price: रु ${result.prediction_npr.toLocaleString()}`;
+            
+            // Display Euro info
+            document.getElementById('euroInfo').innerHTML = 
+                `💶 Original Price: €${result.prediction_euros.toLocaleString()} (Conversion rate: 1 Euro = रु ${result.conversion_rate})`;
+            
+            // Display specifications
+            document.getElementById('specRam').textContent = `${specs.Ram} GB`;
+            document.getElementById('specSSD').textContent = specs.SSD_GB > 0 ? `${specs.SSD_GB} GB` : 'None';
+            document.getElementById('specCPU').textContent = specs.Cpu_Type;
+            document.getElementById('specGPU').textContent = `${specs.Gpu_Brand} ${specs.Gpu_Type}`;
+            document.getElementById('specWeight').textContent = `${specs.Weight} kg`;
+            document.getElementById('specPPI').textContent = `${specs.ppi} PPI`;
+            
+            // Display price range
+            const rangeClass = {
+                'Budget Range': 'alert-info',
+                'Mid-Range': 'alert-info',
+                'Premium Range': 'alert-warning',
+                'High-End': 'alert-danger'
+            }[result.price_range] || 'alert-info';
+            
+            document.getElementById('priceRange').innerHTML = `
+                <h5>💡 Price Range Analysis</h5>
+                <div class="alert ${rangeClass}">
+                    <strong>${result.price_range}</strong>: ${result.range_description}
+                </div>
+            `;
+            
+            // Show results
+            document.getElementById('predictionResult').style.display = 'block';
+        }
+
+        // Initialize the form when page loads
+        document.addEventListener('DOMContentLoaded', initializeForm);
+    </script>
+</body>
+</html>

@@ -1,1 +1,8 @@
-sklearn
+streamlit
+pandas
+numpy
+scikit-learn
+Pillow
+uvicorn
+fastapi
+pydantic
